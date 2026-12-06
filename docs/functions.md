@@ -1,41 +1,41 @@
-# Справочник функций
+# Function Reference
 
-Движок находится в ячейке **4** блокнота. Основной класс — `BookEngine`; обычная точка входа — `book = open_book()`. Запускайте примеры в той же сессии после настройки ключа, хранилища и книги. Вызовы планирования, написания и редакторских агентов обращаются к платному API.
+The engine is defined in notebook cell **4**. Its main class is `BookEngine`; the usual entry point is `book = open_book()`. Run the examples in the same session after setting up the API key, storage, and book settings. Planning, writing, and editorial agents make paid API calls.
 
-## Открытие проекта
+## Opening a Project
 
-| Функция | Параметры | Назначение |
+| Function | Parameters | Purpose |
 | --- | --- | --- |
-| `open_book` | `settings=None, root=None, client=None, project=None, resume=False, rebuild=False` | Создать или открыть проект. При `resume=True` использовать сохранённые настройки. |
-| `list_projects` | `root=None` | Показать проекты в корне хранения и вернуть список имён. |
+| `open_book` | `settings=None, root=None, client=None, project=None, resume=False, rebuild=False` | Create or open a project. Use `resume=True` to load its saved settings. |
+| `list_projects` | `root=None` | Display the projects in the storage root and return a list of their names. |
 
 ```python
-book = open_book()  # настройки из ячейки 3
+book = open_book()  # settings from cell 3
 book.status()
 print(book.next_step())
 ```
 
-## Планирование и написание
+## Planning and Writing
 
-| Метод | Параметры | Назначение |
+| Method | Parameters | Purpose |
 | --- | --- | --- |
-| `book.plan` | `force=False` | Подготовить стиль, память импортированных глав, библию истории и план. |
-| `book.build_style_guide` | `force=False` | Создать руководство по стилю; `force=True` запускает повторную подготовку. |
-| `book.write` | `chapters=None, outage_retries=3, outage_wait=300` | Написать незавершённые главы; можно передать список номеров. Есть повторные попытки после сбоев. |
-| `book.resume` | `continue_after_plan=False, assemble=True` | Продолжить подготовку или написание по сохранённому состоянию; при завершении собрать книгу. |
-| `book.rewrite_chapter` | `n, instruction="", mode="revise"` | Доработать главу по инструкции; `mode="rewrite"` — написать заново. |
-| `book.replan_from` | `n, instruction` | Изменить план начиная с выбранной главы. |
+| `book.plan` | `force=False` | Prepare the style guide, memory for imported chapters, story bible, and outline. |
+| `book.build_style_guide` | `force=False` | Build the style guide; `force=True` rebuilds it. |
+| `book.write` | `chapters=None, outage_retries=3, outage_wait=300` | Write unfinished chapters, optionally restricted to a list of chapter numbers. Includes retries after failures. |
+| `book.resume` | `continue_after_plan=False, assemble=True` | Continue preparation or writing from saved state; assemble the book when finished. |
+| `book.rewrite_chapter` | `n, instruction="", mode="revise"` | Revise a chapter according to an instruction; use `mode="rewrite"` to write it again from scratch. |
+| `book.replan_from` | `n, instruction` | Change the outline starting from the selected chapter. |
 
 ```python
 book.plan()
-# Перед написанием прочитайте plan/outline.md.
+# Read plan/outline.md before writing.
 book.write(chapters=[1])
-book.rewrite_chapter(1, "Усиль конфликт в заключительной сцене", mode="revise")
+book.rewrite_chapter(1, "Strengthen the conflict in the final scene", mode="revise")
 ```
 
-Черновики, рецензии, планы сцен и память хранятся отдельно. Ограничение числа правок не гарантирует достижения порога оценки: движок выбирает лучшую доступную версию. При `MAX_REVISION_ROUNDS=0` главы сохраняются без рецензирования.
+Drafts, reviews, scene plans, and memory are stored separately. Limiting the number of revisions does not guarantee that the acceptance threshold will be reached: the engine selects the best available version. With `MAX_REVISION_ROUNDS=0`, chapters are saved without review.
 
-## Импорт рукописи
+## Importing a Manuscript
 
 ```python
 book.import_manuscript(
@@ -52,52 +52,52 @@ book.import_manuscript(
 )
 ```
 
-Рукопись сначала загружается через ячейку **5b** в `inputs/manuscript/` проекта.
+First upload the manuscript through cell **5b** into the project's `inputs/manuscript/` directory.
 
-| Параметр | Значение |
+| Parameter | Meaning |
 | --- | --- |
-| `count` | Число глав: итоговое или добавляемое, в зависимости от `count_means`. |
-| `count_means` | `"total"` — общее число глав; `"new"` — сколько добавить. |
-| `split` | `"auto"`, `"by heading pattern"`, `"by length"`, `"one file = one chapter"`. Внутренние эквиваленты последних трёх: `"pattern"`, `"length"`, `"files"`. |
-| `pattern` | Регулярное выражение для собственного шаблона заголовков. |
-| `finish_last` | Сначала дописать последнюю импортированную главу. |
-| `new_chapter_words` | Целевой объём новых глав; `0` — ориентир на среднюю длину авторских глав. |
-| `notes`, `genre`, `audience` | Указания для продолжения, жанр и аудитория. |
-| `check_only` | Показать разбиение без обращения к API. |
+| `count` | The final chapter count or the number to add, depending on `count_means`. |
+| `count_means` | `"total"` means the total number of chapters; `"new"` means the number to add. |
+| `split` | `"auto"`, `"by heading pattern"`, `"by length"`, or `"one file = one chapter"`. The internal equivalents of the last three are `"pattern"`, `"length"`, and `"files"`. |
+| `pattern` | A regular expression for a custom heading pattern. |
+| `finish_last` | Finish the last imported chapter first. |
+| `new_chapter_words` | Target length of new chapters; `0` uses the average length of the author's chapters as a guide. |
+| `notes`, `genre`, `audience` | Instructions for the continuation, genre, and target audience. |
+| `check_only` | Preview the chapter split without making API calls. |
 
-Поддерживаются DOCX, FB2, EPUB, TXT, MD и PDF. Из ZIP читается первый подходящий файл; несколько отдельных файлов обрабатываются в алфавитном порядке. Для PDF нужен текстовый слой: OCR не предусмотрен. Автоматическое разбиение ищет заголовки и номера глав, иначе использует объём текста.
+Supported formats are DOCX, FB2, EPUB, TXT, MD, and PDF. For ZIP archives, the first supported file is read; multiple separate files are processed in alphabetical order. PDFs need a text layer: OCR is not included. Automatic splitting looks for chapter headings and numbers, falling back to text length.
 
-Импорт нормализует переносы и абзацы. После начала написания продолжения заменить импорт нельзя: потребуется новый проект или работа с текущим планом.
+Import normalizes line breaks and paragraphs. Once writing the continuation has begun, the imported manuscript cannot be replaced: use a new project or work with the current outline.
 
-## Состояние и расходы
+## Status and Costs
 
-| Метод | Параметры | Назначение |
+| Method | Parameters | Purpose |
 | --- | --- | --- |
-| `book.next_step` | — | Вернуть следующий шаг строкой. |
-| `book.status` | — | Показать состояние глав и расходы. |
-| `book.budget_plan` | `target=None, budget=None, calibrate_from=None, plans=None` | Сравнить планы моделей и расчётный бюджет. |
-| `book.estimate` | — | Показать прогноз для текущего плана моделей. |
-| `book.cost_report` | — | Показать расходы по агентам, моделям и главам. |
+| `book.next_step` | — | Return the next step as a string. |
+| `book.status` | — | Display chapter status and costs. |
+| `book.budget_plan` | `target=None, budget=None, calibrate_from=None, plans=None` | Compare model plans and estimated budgets. |
+| `book.estimate` | — | Display a forecast for the current model plan. |
+| `book.cost_report` | — | Display costs by agent, model, and chapter. |
 
-Прогноз использует встроенные тарифы и журналы полученных ответов. Это расчёт приложения; фактическое списание контролируется у провайдера API.
+Forecasts use the built-in pricing table and logs of received responses. These are application estimates; check actual charges with the API provider.
 
-## Сборка и скачивание
+## Assembly and Download
 
-| Метод | Параметры | Назначение |
+| Method | Parameters | Purpose |
 | --- | --- | --- |
-| `book.assemble` | `formats=("md", "docx", "epub", "txt"), with_blurb=True, with_audit=False` | Собрать выбранные форматы и отчёт качества. Аннотация и аудит требуют API. |
-| `book.download` | — | Создать ZIP проекта; в Colab предложить скачивание. |
+| `book.assemble` | `formats=("md", "docx", "epub", "txt"), with_blurb=True, with_audit=False` | Assemble the selected formats and a quality report. The blurb and book audit require API calls. |
+| `book.download` | — | Create a project ZIP and offer it for download in Colab. |
 
 ```python
 book.assemble(formats=["md", "docx", "epub", "txt"], with_blurb=False, with_audit=False)
 book.download()
 ```
 
-ZIP проекта включает пользовательские входные файлы, главы, промпты и журналы. Перед передачей архива другим людям проверьте его содержимое.
+The project ZIP includes user input files, chapters, prompts, and logs. Review its contents before sharing it with others.
 
-## Файлы проекта
+## Project Files
 
-По умолчанию проекты сохраняются на Google Drive в `FableBooks/<project_name>/`. Некоторые файлы появляются только при использовании соответствующей функции.
+By default, projects are saved on Google Drive under `FableBooks/<project_name>/`. Some files are created only when the corresponding feature is used.
 
 ```text
 FableBooks/<project_name>/
@@ -148,4 +148,4 @@ FableBooks/<project_name>/
 └── archive/
 ```
 
-В опубликованном репозитории эта рабочая папка отсутствует. Исходный блокнот размещён без изменений; справочник описывает его код и не заменяет проверку API в рабочем окружении.
+This working directory is not included in the published repository. The original notebook is published unchanged; this reference describes its code and does not replace API compatibility checks in the environment where you run it.

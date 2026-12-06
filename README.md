@@ -1,76 +1,76 @@
 # Fable Book Writer
 
-Блокнот для Google Colab, который помогает написать книгу командой ИИ-агентов: от идеи и плана до редакторских проверок, продолжения рукописи и экспорта готового текста.
+A Google Colab notebook that helps you write a book with a team of AI agents, from the initial idea and outline to editorial reviews, manuscript continuation, and export.
 
-[Открыть блокнот в Google Colab](https://colab.research.google.com/github/aithec77/fable-book-writer/blob/main/fable_book_writer.ipynb)
+[Open the notebook in Google Colab](https://colab.research.google.com/github/aithec77/fable-book-writer/blob/main/fable_book_writer.ipynb)
 
-Основной файл: [`fable_book_writer.ipynb`](fable_book_writer.ipynb). Интерфейс и подсказки блокнота преимущественно на украинском; язык книги задаётся отдельно, в том числе русский, украинский и английский.
+Main file: [`fable_book_writer.ipynb`](fable_book_writer.ipynb). The notebook interface and guidance are mostly in Ukrainian. The book's language is configured separately, with Russian, Ukrainian, and English among the available options.
 
-## Возможности
+## Features
 
-| Функция | Что делает |
+| Feature | What it does |
 | --- | --- |
-| Настройка книги | Идея, жанр, аудитория, язык, точка зрения, время повествования, структура, число глав и объём. |
-| Анализ авторского стиля | Описывает голос автора по загруженным образцам; поддерживает готовые стили и собственные инструкции. |
-| Библия истории | Создаёт персонажей, правила мира, глоссарий и запланированный финал. |
-| Планирование | Строит план глав, проверяет его редактором и при включённой опции разбивает главы на сцены. |
-| Написание глав | Генерирует текст последовательно, используя план, память книги и окончание предыдущего текста. |
-| Проверки без ИИ | Ищет отклонения по длине, штампы, повторы и однообразные начала предложений. |
-| Редакторские агенты | Параллельно проверяют непротиворечивость, стиль и язык, сюжет и темп; можно включить «слепого читателя» и собственных критиков. |
-| Доработка | Переписывает главы по замечаниям в пределах заданного числа раундов, оценивает версии и выбирает лучшую. |
-| Память книги | Хранит резюме глав, факты, состояния персонажей и открытые сюжетные линии. |
-| Продолжение рукописи | Импортирует имеющийся текст, предлагает разбиение на главы, анализирует стиль и планирует продолжение. Поддерживаемые входы: DOCX, FB2, EPUB, TXT, MD, PDF и ZIP. |
-| Восстановление | Сохраняет ход работы в проекте; при использовании Google Drive можно продолжить после перезапуска Colab. |
-| Расходы и модели | Позволяет назначать модели группам агентов, сравнивает расчётные расходы, ведёт журнал токенов и использует бюджетный предохранитель. |
-| Экспорт | Собирает Markdown, DOCX, EPUB и TXT, отчёт качества и ZIP проекта; дополнительно — аннотацию, логлайн, ключевые слова и аудит книги. |
-| Ручное управление | Показывает главы и рецензии, позволяет доработать или заново написать главу и изменить оставшийся план. |
+| Book configuration | Set the idea, genre, audience, language, point of view, tense, structure, chapter count, and length. |
+| Author style analysis | Describe the author's voice from uploaded samples; use style presets and custom instructions. |
+| Story bible | Create characters, world rules, a glossary, and a planned ending. |
+| Planning | Build a chapter outline, have an editor review it, and optionally break chapters into scenes. |
+| Chapter writing | Generate chapters sequentially using the outline, book memory, and the end of the preceding text. |
+| Checks without AI | Flag length deviations, cliches, repetition, and repetitive sentence openings. |
+| Editorial agents | Review continuity, style and language, and story and pacing in parallel; optionally add a blind reader and custom critics. |
+| Revision | Revise chapters based on feedback within a configured number of rounds, score versions, and select the best one. |
+| Book memory | Store chapter summaries, facts, character states, and open plot threads. |
+| Manuscript continuation | Import an existing manuscript, propose chapter boundaries, analyze its style, and plan a continuation. Supported inputs: DOCX, FB2, EPUB, TXT, MD, PDF, and ZIP. |
+| Recovery | Save progress in project files; with Google Drive, resume after a Colab runtime restart. |
+| Costs and models | Assign models to agent groups, compare estimated costs, log token usage, and apply an estimated-budget guard. |
+| Export | Assemble Markdown, DOCX, EPUB, and TXT files, a quality report, and a project ZIP; optionally generate a blurb, logline, keywords, and a book audit. |
+| Manual controls | View chapters and reviews, revise or rewrite a chapter, and change the remaining outline. |
 
-Описание основных классов и методов: [справочник функций](docs/functions.md).
+For the main classes and methods, see the [function reference](docs/functions.md).
 
-## Быстрый запуск в Google Colab
+## Quick start in Google Colab
 
-1. Откройте [Google Colab](https://colab.research.google.com/), выберите **Открыть блокнот → GitHub** и вставьте адрес этого репозитория. Также можно скачать `.ipynb` и загрузить его через вкладку **Загрузить**.
-2. В панели **Secrets** создайте секрет `ANTHROPIC_API_KEY` и разрешите блокноту доступ к нему. Блокнот также умеет брать ключ из переменной окружения или запрашивать его скрытым вводом.
-3. Запустите ячейки **1**, **2**, **3**, **4**. В настройках книги укажите идею, язык, объём, модели и бюджет. Для сохранения между сессиями подключите Google Drive.
-4. Запустите **4b** для предварительной оценки бюджета. При необходимости загрузите материалы, стили и собственные промпты в **5**.
-5. Запустите **6 — Этап 1**. Прочитайте план в `plan/outline.md`; при необходимости отредактируйте `plan/outline.json`.
-6. Запустите **7 — Этап 2** для написания глав. `CHAPTERS_PER_RUN` позволяет останавливаться после заданного числа глав для чтения.
-7. Запустите **8 — Этап 3**, выберите форматы и скачайте книгу или ZIP проекта.
+1. Open [Google Colab](https://colab.research.google.com/), choose **Open notebook > GitHub**, and paste this repository's URL. Alternatively, download the `.ipynb` file and open it through the **Upload** tab.
+2. In the **Secrets** panel, create an `ANTHROPIC_API_KEY` secret and grant the notebook access. The notebook can also read the key from an environment variable or request it through a hidden-input prompt.
+3. Run cells **1**, **2**, **3**, and **4**. Configure the book's idea, language, length, models, and budget. Connect Google Drive to preserve your project between sessions.
+4. Run **4b** for a preliminary budget estimate. If needed, upload materials, styles, and custom prompts in **5**.
+5. Run **6 - Stage 1**. Read `plan/outline.md` and edit `plan/outline.json` if needed.
+6. Run **7 - Stage 2** to write chapters. Use `CHAPTERS_PER_RUN` to pause after a chosen number of chapters for reading.
+7. Run **8 - Stage 3**, choose the output formats, and download the book or project ZIP.
 
-Для продолжения существующей книги задайте новый `PROJECT_NAME` и после начальной настройки используйте **5b**: загрузите рукопись и укажите итоговое количество глав. Сначала включите `CHECK_SPLIT_ONLY=True`, чтобы бесплатно проверить разбиение. Затем верните `False` для импорта и планирования через API. В проект с уже созданным планом новой книги импортировать рукопись нельзя.
+To continue an existing book, choose a new `PROJECT_NAME` and use **5b** after the initial setup: upload the manuscript and specify the total chapter count. First set `CHECK_SPLIT_ONLY=True` to preview chapter boundaries without API calls. Then set it back to `False` to import the manuscript and plan through the API. A manuscript cannot be imported into a project that already has an outline for a new book.
 
-После разрыва сессии запустите **1**, **2**, **4**, затем **▶ Продовжити** и выберите сохранённый проект. Восстановление опирается на файлы проекта; для работы между сессиями они должны сохраниться, например на Google Drive.
+After a session disconnects, run **1**, **2**, and **4**, then the **Resume** cell and select your saved project. Recovery depends on the project files being preserved between sessions, for example on Google Drive.
 
-## Настройки
+## Settings
 
-| Параметры | Назначение |
+| Parameters | Purpose |
 | --- | --- |
-| `PROJECT_NAME`, `BOOK_TITLE`, `AUTHOR_NAME` | Проект, название книги и имя автора. |
-| `IDEA`, `IDEA_TEXT`, `EXTRA_INSTRUCTIONS` | Замысел и дополнительные пожелания; непустой `IDEA_TEXT` заменяет `IDEA`. |
-| `LANGUAGE`, `GENRE`, `AUDIENCE`, `POV`, `TENSE`, `STRUCTURE` | Язык и параметры повествования. |
-| `NUM_CHAPTERS`, `WORDS_PER_CHAPTER` | Планируемое число глав и целевой объём каждой. |
-| `STYLE_PRESET`, `BANNED_PHRASES`, `CHAPTER_NOTES` | Стиль, нежелательные обороты и указания для отдельных глав. |
-| `MODEL_PLAN`, `MODEL_WRITING`, `MODEL_PLANNING`, `MODEL_REVIEW`, `MODEL_MEMORY` | Общий план моделей и отдельные назначения для групп агентов. |
-| `MAX_REVISION_ROUNDS`, `ACCEPT_THRESHOLD` | Ограничение итераций правки и порог оценки. |
-| `MAX_BUDGET_USD`, `BUDGET_GUARD` | Расчётный бюджет и предохранитель на основе оценки расходов. |
-| `SCENE_PLAN`, `OUTLINE_REVIEW`, `POLISH_PASS`, `TYPOGRAPHY` | План сцен, проверка плана, дополнительная полировка и типографика. |
-| `CRITIC_CONTINUITY`, `CRITIC_STYLE`, `CRITIC_STORY`, `CRITIC_BLIND_READER` | Выбор редакторов. |
-| `CHAPTERS_PER_RUN`, `TAIL_WORDS`, `CACHE_TTL` | Размер партии глав, объём предыдущего текста в контексте и время кеширования. |
+| `PROJECT_NAME`, `BOOK_TITLE`, `AUTHOR_NAME` | Project name, book title, and author name. |
+| `IDEA`, `IDEA_TEXT`, `EXTRA_INSTRUCTIONS` | Book concept and additional instructions; a nonempty `IDEA_TEXT` overrides `IDEA`. |
+| `LANGUAGE`, `GENRE`, `AUDIENCE`, `POV`, `TENSE`, `STRUCTURE` | Language and narrative settings. |
+| `NUM_CHAPTERS`, `WORDS_PER_CHAPTER` | Planned chapter count and target length per chapter. |
+| `STYLE_PRESET`, `BANNED_PHRASES`, `CHAPTER_NOTES` | Style, phrases to avoid, and chapter-specific instructions. |
+| `MODEL_PLAN`, `MODEL_WRITING`, `MODEL_PLANNING`, `MODEL_REVIEW`, `MODEL_MEMORY` | Overall model plan and overrides for individual agent groups. |
+| `MAX_REVISION_ROUNDS`, `ACCEPT_THRESHOLD` | Revision round limit and acceptance score threshold. |
+| `MAX_BUDGET_USD`, `BUDGET_GUARD` | Estimated budget and a guard based on projected costs. |
+| `SCENE_PLAN`, `OUTLINE_REVIEW`, `POLISH_PASS`, `TYPOGRAPHY` | Scene planning, outline review, optional polishing, and typography. |
+| `CRITIC_CONTINUITY`, `CRITIC_STYLE`, `CRITIC_STORY`, `CRITIC_BLIND_READER` | Enable or disable individual critics. |
+| `CHAPTERS_PER_RUN`, `TAIL_WORDS`, `CACHE_TTL` | Chapter batch size, preceding-text context length, and cache duration. |
 
-## Зависимости и данные
+## Dependencies and data
 
-Ячейка **1** устанавливает `anthropic`, `python-docx`, `ebooklib`, `pypdf` и `PyYAML`. Список также доступен в [`requirements.txt`](requirements.txt). Google Colab предоставляет окружение блокнота и средства загрузки файлов, Secrets и подключения Drive.
+Cell **1** installs `anthropic`, `python-docx`, `ebooklib`, `pypdf`, and `PyYAML`. They are also listed in [`requirements.txt`](requirements.txt). Google Colab provides the notebook environment, file upload tools, Secrets, and Drive integration.
 
-Для генерации необходимы интернет, ключ Anthropic API и доступ к выбранным моделям. Запросы отправляют внешнему API замысел книги, образцы и материалы, которые включены в контекст, а также создаваемый текст. При включённом Google Drive файлы проекта сохраняются в выбранной папке Drive.
+Generation requires internet access, an Anthropic API key, and access to the selected models. Requests send the external API the book concept, samples and materials included in the context, and generated text. With Google Drive enabled, project files are saved in your chosen Drive folder.
 
-Репозиторий содержит сам блокнот и документацию. Книги, загруженные рукописи и файлы пользовательских проектов в публикацию не включены.
+This repository contains the notebook and documentation. Books, uploaded manuscripts, and user project files are not included in the publication.
 
-## Ограничения и проверка
+## Limitations and validation
 
-- Идентификаторы моделей, тарифы и beta-параметры API взяты из исходного блокнота. Их доступность и совместимость с установленной версией SDK нужно проверить перед генерацией; названия в списке не гарантируют доступ к модели. Назначения можно изменить в ячейке **3**, таблица расчётных цен находится в ячейке **4**.
-- Бюджетный предохранитель использует оценку токенов и заданную таблицу цен. Это не жёсткий лимит списаний у провайдера. Прерванный запрос может стоить денег даже без завершённого ответа и полной записи в локальном журнале.
-- PDF читается как извлекаемый текст: встроенного OCR для сканов нет. Разбиение рукописи на главы следует проверить перед продолжением.
-- Оценки редакторских агентов помогают доработке, но требуют проверки автором, особенно для фактов, связности и финальной корректуры.
-- Перед публикацией проверены структура JSON, синтаксис всех 13 кодовых ячеек с учётом команды установки Colab и отсутствие сохранённых результатов выполнения. Генерация через платный API и экспорт в среде Colab не запускались.
+- Model identifiers, prices, and API beta parameters come from the original notebook. Check their availability and compatibility with the installed SDK before generating text; an entry in the list does not guarantee access to that model. Model assignments can be changed in cell **3**; the estimated-price table is in cell **4**.
+- The budget guard uses token estimates and the configured price table. It is not a hard provider billing limit. An interrupted request may incur charges even without a completed response or a full entry in the local log.
+- PDF import extracts text; there is no built-in OCR for scanned pages. Review the proposed chapter boundaries before continuing a manuscript.
+- Editorial agent scores support revision but still require author review, especially for factual accuracy, consistency, and final proofreading.
+- Before publication, the notebook's JSON structure and all 13 code cells were checked for syntax, accounting for the Colab installation command. No saved execution outputs were present. Paid API generation and export in Colab were not run.
 
-Лицензия на повторное использование в репозитории пока не задана.
+No reuse license has been specified for this repository yet.
