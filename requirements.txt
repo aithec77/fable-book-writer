@@ -1,0 +1,6 @@
+# Same runtime packages as notebook cell 1; versions are not pinned by the source.
+anthropic
+python-docx
+ebooklib
+pypdf
+PyYAML

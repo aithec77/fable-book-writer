@@ -1,0 +1,24 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Notebook and Python working files
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# User books, uploads and generated project data
+FableBooks/
+fable_books/
+uploads/
+export/
+*.zip
+
+# Operating-system files
+.DS_Store
+Thumbs.db
